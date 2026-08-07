@@ -1,5 +1,21 @@
 import { useState } from "react";
 
+type ProductResult = {
+  message: string;
+  product: {
+    name: string;
+    brand: string;
+    category: string;
+  };
+  intelligence: {
+    generated_description: string;
+    key_specifications: string;
+    missing_information: string[];
+    data_quality: number;
+    confidence: number;
+  };
+};
+
 function ProductForm() {
   const [productName, setProductName] = useState("");
   const [brand, setBrand] = useState("");
@@ -8,10 +24,12 @@ function ProductForm() {
   const [specifications, setSpecifications] = useState("");
 
   const [isLoading, setIsLoading] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
+  const [result, setResult] = useState<ProductResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
     setIsLoading(true);
@@ -40,9 +58,9 @@ function ProductForm() {
         throw new Error("Failed to analyze product.");
       }
 
-      const data = await response.json();
+      const data: ProductResult = await response.json();
 
-      setResult(data.message);
+      setResult(data);
     } catch (err) {
       setError(
         err instanceof Error
@@ -165,18 +183,139 @@ Voltage: 230V`}
           {isLoading ? "Analyzing..." : "Analyze Product"}
         </button>
       </div>
-
-      {/* Success */}
-      {result && (
-        <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">
-          {result}
-        </div>
-      )}
-
+      
       {/* Error */}
       {error && (
         <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           {error}
+        </div>
+      )}
+
+      {/* AI Product Intelligence */}
+      {result && (
+        <div className="mt-6 space-y-5 rounded-xl border border-green-200 bg-green-50 p-6">
+          {/* Header */}
+          <div>
+            <h2 className="text-xl font-semibold text-slate-900">
+              AI Product Intelligence
+            </h2>
+
+            <p className="mt-1 text-sm text-green-700">
+              {result.message}
+            </p>
+          </div>
+
+          {/* Product Overview */}
+          <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <h3 className="font-semibold text-slate-900">
+              Product Overview
+            </h3>
+
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Product
+                </p>
+
+                <p className="mt-1 font-medium text-slate-900">
+                  {result.product.name || "Not provided"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Brand
+                </p>
+
+                <p className="mt-1 font-medium text-slate-900">
+                  {result.product.brand || "Not provided"}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                  Category
+                </p>
+
+                <p className="mt-1 font-medium text-slate-900">
+                  {result.product.category || "Not provided"}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Generated Description */}
+          <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <h3 className="font-semibold text-slate-900">
+              Generated Description
+            </h3>
+
+            <p className="mt-3 text-sm leading-6 text-slate-600">
+              {result.intelligence.generated_description}
+            </p>
+          </div>
+
+          {/* Key Specifications */}
+          <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <h3 className="font-semibold text-slate-900">
+              Key Specifications
+            </h3>
+
+            <p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-600">
+              {result.intelligence.key_specifications ||
+                "No specifications provided."}
+            </p>
+          </div>
+
+          {/* Quality & Confidence */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-lg border border-slate-200 bg-white p-5">
+              <p className="text-sm text-slate-500">
+                Data Quality
+              </p>
+
+              <p className="mt-2 text-3xl font-bold text-blue-600">
+                {result.intelligence.data_quality}%
+              </p>
+
+              <p className="mt-1 text-xs text-slate-400">
+                Completeness of available product information
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-white p-5">
+              <p className="text-sm text-slate-500">
+                AI Confidence
+              </p>
+
+              <p className="mt-2 text-3xl font-bold text-green-600">
+                {result.intelligence.confidence}%
+              </p>
+
+              <p className="mt-1 text-xs text-slate-400">
+                Confidence in the generated intelligence
+              </p>
+            </div>
+          </div>
+
+          {/* Missing Information */}
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-5">
+            <h3 className="font-semibold text-slate-900">
+              Missing Information
+            </h3>
+
+            <p className="mt-1 text-sm text-slate-500">
+              Information that could improve product completeness.
+            </p>
+
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-600">
+              {result.intelligence.missing_information.map(
+                (item) => (
+                  <li key={item}>{item}</li>
+                )
+              )}
+            </ul>
+          </div>
         </div>
       )}
     </form>
