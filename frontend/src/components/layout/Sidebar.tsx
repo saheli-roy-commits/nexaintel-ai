@@ -1,29 +1,30 @@
+import { Link } from "react-router-dom";
+
 const menuItems = [
-  "Dashboard",
-  "Products",
-  "AI Studio",
-  "Validation",
-  "Analytics",
-  "Settings",
+  { label: "Dashboard", path: "/" },
+  { label: "Products", path: "/products" },
+  { label: "AI Studio", path: "#" },
+  { label: "Validation", path: "#" },
+  { label: "Analytics", path: "#" },
+  { label: "Settings", path: "#" },
 ];
 
 function Sidebar() {
   return (
-    <aside className="w-64 h-screen bg-slate-900 text-white flex flex-col">
-      <div className="p-6 border-b border-slate-700">
-        <h2 className="text-2xl font-bold text-blue-400">
-          NexaIntel AI
-        </h2>
+    <aside className="flex h-screen w-64 flex-col bg-slate-900 text-white">
+      <div className="border-b border-slate-800 px-6 py-5">
+        <h2 className="text-xl font-bold">NexaIntel AI</h2>
       </div>
 
       <nav className="flex-1 p-4">
         {menuItems.map((item) => (
-          <button
-            key={item}
-            className="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-800 transition mb-2"
+          <Link
+            key={item.label}
+            to={item.path}
+            className="mb-2 block w-full rounded-lg px-4 py-3 transition hover:bg-slate-800"
           >
-            {item}
-          </button>
+            {item.label}
+          </Link>
         ))}
       </nav>
     </aside>
