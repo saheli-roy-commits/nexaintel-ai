@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 app = FastAPI(
-    title="ProdIntel AI API",
+    title="NexaIntel AI API",
     description="AI-Powered Product Intelligence for Industrial Commerce",
     version="1.0.0",
 )
@@ -10,7 +10,7 @@ app = FastAPI(
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to ProdIntel AI Backend!",
+        "message": "Welcome to NexaIntel AI Backend!",
         "status": "running",
     }
 

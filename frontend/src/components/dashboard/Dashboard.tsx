@@ -6,7 +6,7 @@ function Dashboard() {
       </h1>
 
       <p className="text-gray-600">
-        Welcome to ProdIntel AI.
+        Welcome to NexaIntel AI.
       </p>
     </div>
   );

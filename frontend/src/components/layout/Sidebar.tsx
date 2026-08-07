@@ -12,7 +12,7 @@ function Sidebar() {
     <aside className="w-64 h-screen bg-slate-900 text-white flex flex-col">
       <div className="p-6 border-b border-slate-700">
         <h2 className="text-2xl font-bold text-blue-400">
-          ProdIntel AI
+          NexaIntel AI
         </h2>
       </div>
 
